@@ -38,10 +38,17 @@ if env_local_path.exists():
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure--n(rzjqnznjg_tn6%_i$%d3u_5)c=afx^0_b^+gy0-5@1+g802'
+# 生產環境必須在 Vercel/Render 設定 DJANGO_SECRET_KEY 環境變數；
+# 未設定時使用僅供本機開發的固定值（不可用於生產）。
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-only-insecure-key-do-not-use-in-production')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# 生產環境（Vercel/Render）預設關閉；本機開發預設開啟。可用 DJANGO_DEBUG=true/false 覆寫。
+_debug_env = os.environ.get('DJANGO_DEBUG')
+if _debug_env is not None:
+    DEBUG = _debug_env.lower() in ('true', '1', 'yes')
+else:
+    DEBUG = not (os.getenv('VERCEL') or os.getenv('RENDER'))
 
 
 if os.getenv('RENDER'):
