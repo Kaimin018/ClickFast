@@ -97,14 +97,16 @@
       -webkit-touch-callout: none;
       -webkit-user-select: none;
       user-select: none;
-      /* 防止手機版下拉刷新 */
-      overscroll-behavior-y: none;
+      /* 防止手機版下拉刷新與左右滑動（issue #9） */
+      overscroll-behavior: none;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
     }
 
     html {
-      /* 防止手機版下拉刷新 */
-      overscroll-behavior-y: none;
+      /* 防止手機版下拉刷新與左右滑動（issue #9） */
+      overscroll-behavior: none;
+      overflow-x: hidden;
     }
 
     .container {
